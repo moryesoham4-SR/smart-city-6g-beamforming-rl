@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mumbai 6G Digital Twin — AI Beamforming &amp; Signal Optimization</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">6G DIGITAL TWIN</span>
+      <h1>AI-Driven Urban Beamforming <span class="sub">Mumbai BKC Canyon · 28 GHz 8×8 UPA</span></h1>
+    </div>
+    <div class="header-controls">
+      <label for="scenario-select" style="font-size:12px;color:#94a3b8;">Scenario</label>
+      <select id="scenario-select"></select>
+      <label for="policy-select" style="font-size:12px;color:#94a3b8;">Agent</label>
+      <select id="policy-select"></select>
+      <select id="speed-select" title="Playback Speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="viewport-wrap">
+      <div id="canvas-container"></div>
+
+      <div class="camera-bar">
+        <button data-cam="overview">City Overview</button>
+        <button data-cam="gnb">gNB Array POV</button>
+        <button data-cam="street">Street Level</button>
+        <button data-cam="top">Top-Down</button>
+      </div>
+
+      <div class="legend-pill">
+        <div class="legend-item"><span class="dot" style="background:#38bdf8"></span> gNB 8×8 UPA</div>
+        <div class="legend-item"><span class="dot" style="background:#22d3ee"></span> Moving UE</div>
+        <div class="legend-item"><span class="dot" style="background:#ef4444"></span> BEST Bus / Trucks</div>
+        <div class="legend-item"><span class="dot" style="background:#a855f7"></span> Skyscraper NLoS Bounce</div>
+      </div>
+
+      <div class="playback-bar">
+        <button id="play-btn" class="primary">Pause</button>
+        <button id="step-back-btn">◀</button>
+        <button id="step-fwd-btn">▶</button>
+        <input id="timeline-slider" type="range" min="0" max="119" value="0" />
+        <span id="step-label" class="step-label">t = 0.00s (0/119)</span>
+      </div>
+
+      <div id="error-banner">
+        <h2 style="margin-bottom:8px;color:#fb7185;">Could not load simulation data</h2>
+        <p id="error-text" style="font-size:13px;color:#cbd5e1;line-height:1.5;"></p>
+      </div>
+    </section>
+
+    <aside class="telemetry">
+      <div class="card">
+        <div class="card-title">
+          <span>Live RF Link Telemetry</span>
+          <span id="mode-badge" class="mode-badge mode-los">LoS</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">SINR (28 GHz)</div>
+            <div id="kpi-sinr" class="value">-- dB</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Throughput</div>
+            <div id="kpi-tput" class="value">-- Gbps</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Beam Steering (Az / El)</div>
+            <div id="kpi-angles" class="value">--° / --°</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Rx Power</div>
+            <div id="kpi-rx" class="value">-- dBm</div>
+          </div>
+        </div>
+        <div id="blocker-box" class="blocker-box">
+          Direct LoS: <strong>Clear</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>SINR Timeline: Selected Agent vs. Naive LoS</span>
+        </div>
+        <canvas id="sinr-chart" width="340" height="145"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Held-Out Benchmark (16 Episodes)</span>
+        </div>
+        <table class="bench">
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>SINR</th>
+              <th>Gbps</th>
+              <th>NLoS Gbps</th>
+              <th>Outage</th>
+            </tr>
+          </thead>
+          <tbody id="bench-tbody"></tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.venv
+artifacts
+src
+tests
+requirements.txt
+__pycache__
+.pytest_cache
+*.pyc

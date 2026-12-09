@@ -1,0 +1,151 @@
+{
+  "environment": {
+    "carrier_freq_ghz": 28.0,
+    "bandwidth_mhz": 400.0,
+    "array_config": "8x8 UPA (64 elements)",
+    "codebook_size": 36,
+    "eval_episodes": 16,
+    "steps_per_episode": 120
+  },
+  "results": [
+    {
+      "policy": "Random Beam",
+      "episodes": 16,
+      "total_steps": 1920,
+      "sinr_db_mean": -3.511,
+      "sinr_db_ci95": [
+        -9.485,
+        2.223
+      ],
+      "throughput_gbps_mean": 0.9215,
+      "throughput_gbps_ci95": [
+        0.783,
+        1.0518
+      ],
+      "outage_rate_pct": 45.31,
+      "beam_switch_rate_pct": 97.5,
+      "los_slice_throughput_gbps": 1.3346,
+      "nlos_slice_steps": 972,
+      "nlos_slice_sinr_db": -14.414,
+      "nlos_slice_throughput_gbps": 0.5186,
+      "nlos_slice_throughput_ci95": [
+        0.4672,
+        0.5643
+      ],
+      "nlos_reflection_recovery_pct": 33.44,
+      "inference_latency_ms": 0.0053
+    },
+    {
+      "policy": "Naive LoS Greedy",
+      "episodes": 16,
+      "total_steps": 1920,
+      "sinr_db_mean": 15.716,
+      "sinr_db_ci95": [
+        10.16,
+        20.557
+      ],
+      "throughput_gbps_mean": 2.016,
+      "throughput_gbps_ci95": [
+        1.6833,
+        2.3174
+      ],
+      "outage_rate_pct": 25.78,
+      "beam_switch_rate_pct": 17.29,
+      "los_slice_throughput_gbps": 2.9778,
+      "nlos_slice_steps": 972,
+      "nlos_slice_sinr_db": 1.108,
+      "nlos_slice_throughput_gbps": 1.0779,
+      "nlos_slice_throughput_ci95": [
+        1.0072,
+        1.1483
+      ],
+      "nlos_reflection_recovery_pct": 40.53,
+      "inference_latency_ms": 0.0229
+    },
+    {
+      "policy": "DQN (PyTorch)",
+      "episodes": 16,
+      "total_steps": 1920,
+      "sinr_db_mean": 12.852,
+      "sinr_db_ci95": [
+        5.727,
+        19.411
+      ],
+      "throughput_gbps_mean": 2.1084,
+      "throughput_gbps_ci95": [
+        1.7854,
+        2.3964
+      ],
+      "outage_rate_pct": 19.64,
+      "beam_switch_rate_pct": 23.54,
+      "los_slice_throughput_gbps": 2.7794,
+      "nlos_slice_steps": 972,
+      "nlos_slice_sinr_db": 0.065,
+      "nlos_slice_throughput_gbps": 1.454,
+      "nlos_slice_throughput_ci95": [
+        1.3689,
+        1.5314
+      ],
+      "nlos_reflection_recovery_pct": 57.72,
+      "inference_latency_ms": 0.1672,
+      "training_time_s": 137.73,
+      "model_size_kb": 256.0
+    },
+    {
+      "policy": "PPO (PyTorch)",
+      "episodes": 16,
+      "total_steps": 1920,
+      "sinr_db_mean": 4.432,
+      "sinr_db_ci95": [
+        -3.499,
+        11.804
+      ],
+      "throughput_gbps_mean": 1.6239,
+      "throughput_gbps_ci95": [
+        1.3722,
+        1.843
+      ],
+      "outage_rate_pct": 23.8,
+      "beam_switch_rate_pct": 15.26,
+      "los_slice_throughput_gbps": 2.01,
+      "nlos_slice_steps": 972,
+      "nlos_slice_sinr_db": -7.185,
+      "nlos_slice_throughput_gbps": 1.2472,
+      "nlos_slice_throughput_ci95": [
+        1.1636,
+        1.3155
+      ],
+      "nlos_reflection_recovery_pct": 57.0,
+      "inference_latency_ms": 0.2753,
+      "training_time_s": 93.55,
+      "model_size_kb": 336.4
+    },
+    {
+      "policy": "Physics Oracle",
+      "episodes": 16,
+      "total_steps": 1920,
+      "sinr_db_mean": 20.962,
+      "sinr_db_ci95": [
+        15.426,
+        26.302
+      ],
+      "throughput_gbps_mean": 2.4059,
+      "throughput_gbps_ci95": [
+        2.0366,
+        2.7468
+      ],
+      "outage_rate_pct": 16.41,
+      "beam_switch_rate_pct": 24.01,
+      "los_slice_throughput_gbps": 2.998,
+      "nlos_slice_steps": 972,
+      "nlos_slice_sinr_db": 10.335,
+      "nlos_slice_throughput_gbps": 1.8285,
+      "nlos_slice_throughput_ci95": [
+        1.7384,
+        1.9155
+      ],
+      "nlos_reflection_recovery_pct": 61.42,
+      "inference_latency_ms": 6.7841
+    }
+  ]
+}
